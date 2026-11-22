@@ -29,6 +29,7 @@ export PNPM_HOME="$HOME/Library/pnpm"
 path=(
   $HOME/.grok/bin                                           # grok
   $HOME/.local/bin                                          # uv 工具；node shim -> node@24
+  $HOME/.go/bin                                             # Go：go install 安装的命令
   ${HOMEBREW_PREFIX:-/opt/homebrew}/opt/python/libexec/bin  # python / pip -> Homebrew Python 3
   $PNPM_HOME/bin                                            # pnpm 全局包命令（pnpm 11+）
   $PNPM_HOME
@@ -77,3 +78,7 @@ alias ccds='CLAUDE_CONFIG_DIR="$HOME/.claude-third" claude --dangerously-skip-pe
 # Completion：zsh 命令补全；缓存超过 24 小时才完整检查，否则直接使用缓存。
 autoload -Uz compinit
 () { if (( $# )); then compinit; else compinit -C; fi } ${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24)
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/duoyu/.local/bin:$PATH"

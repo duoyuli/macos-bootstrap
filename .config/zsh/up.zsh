@@ -143,6 +143,7 @@ up() {
   _up_step "① coding agent update"
   claude update             || failures+=("claude update")
   grok update               || failures+=("grok update")
+  agy update               || failures+=("agy update")
   uv tool upgrade --all     || failures+=("uv tool upgrade")
 
   _up_step "② brew upgrade"
