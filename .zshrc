@@ -69,6 +69,8 @@ alias att='cd ~/.agents-tmp'
 alias cc='claude --dangerously-skip-permissions'
 ## 非订阅，模型替换为三方模型
 alias ccds='CLAUDE_CONFIG_DIR="$HOME/.claude-third" claude --dangerously-skip-permissions'
+# Added by Antigravity CLI installer
+export PATH="/Users/duoyu/.local/bin:$PATH"
 
 # Starship：shell 补全提示符；安装：brew install starship
 (( $+commands[starship] )) && eval "$(command starship init zsh)"
@@ -78,7 +80,3 @@ alias ccds='CLAUDE_CONFIG_DIR="$HOME/.claude-third" claude --dangerously-skip-pe
 # Completion：zsh 命令补全；缓存超过 24 小时才完整检查，否则直接使用缓存。
 autoload -Uz compinit
 () { if (( $# )); then compinit; else compinit -C; fi } ${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24)
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/duoyu/.local/bin:$PATH"
