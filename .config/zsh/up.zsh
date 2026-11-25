@@ -11,6 +11,9 @@
 #   - ~/.local/bin/node 是指向 node@24 的 shim，保证 PATH 里的 node 始终是 v24。
 #   - jq（brew install jq）：读取 pnpm / bun 的全局包列表。
 #   - pnpm 由 npm 全局包 corepack 提供（corepack enable pnpm）。
+#   - pi 由 npm 全局包 @earendil-works/pi-coding-agent 提供（/opt/homebrew/bin/pi），
+#     第①步用 pi update 自升；~/.local/bin/pi 不要再放 wrapper，否则会盖住 npm 那份，
+#     出现 pi 升了但版本号不变。
 
 typeset -g UP_NODE_MAJOR=24
 
@@ -144,6 +147,7 @@ up() {
   claude update             || failures+=("claude update")
   grok update               || failures+=("grok update")
   agy update               || failures+=("agy update")
+  pi update                 || failures+=("pi update")
   uv tool upgrade --all     || failures+=("uv tool upgrade")
 
   _up_step "② brew upgrade"

@@ -73,7 +73,7 @@ alias ccds='CLAUDE_CONFIG_DIR="$HOME/.claude-third" claude --dangerously-skip-pe
 # Starship：shell 补全提示符；安装：brew install starship
 (( $+commands[starship] )) && eval "$(command starship init zsh)"
 # Sheldon：zsh 插件管理器；安装：brew install sheldon
-(( $+commands[sheldon] )) && eval "$(command sheldon source)"
+(( $+commands[sheldon] )) && eval "$(command sheldon -q source)"
 
 # Completion：zsh 命令补全；缓存超过 24 小时才完整检查，否则直接使用缓存。
 autoload -Uz compinit
