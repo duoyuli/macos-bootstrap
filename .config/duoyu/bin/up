@@ -1,4 +1,8 @@
-# up：一键升级 coding agent、Homebrew、npm / pnpm / bun 全局包。由 ~/.zshrc 加载。
+#!/bin/zsh
+# up：一键升级 coding agent、Homebrew、npm / pnpm / bun 全局包。
+#
+# 本机定制脚本，独立可执行；交互式终端和定时任务（cron/run.zsh 的 up 任务）走同一份代码。
+# 环境（PATH、HOMEBREW_PREFIX 等）只有 ~/.zshrc 一份，这里直接 source 它，不再自建一套。
 #
 # 策略
 #   - 默认 Node 是 node@24，只升 24.x 小版本；node（26）和 npm 自身不升级。
@@ -14,6 +18,11 @@
 #   - pi 由 npm 全局包 @earendil-works/pi-coding-agent 提供（/opt/homebrew/bin/pi），
 #     第①步用 pi update 自升；~/.local/bin/pi 不要再放 wrapper，否则会盖住 npm 那份，
 #     出现 pi 升了但版本号不变。
+
+emulate -L zsh
+
+# zshrc 里有 starship / sheldon / compinit，非交互下也会跑，能接受：只跑一次，约 100ms。
+[[ -r ${ZDOTDIR:-$HOME}/.zshrc ]] && source ${ZDOTDIR:-$HOME}/.zshrc
 
 typeset -g UP_NODE_MAJOR=24
 
@@ -72,8 +81,10 @@ _up_brew() {
       return 1
     fi
   done
-  # 不加 --formula：formula 和 cask 一起升（iTerm2、字体等 cask 只在跑 up 时才会更新）。
-  HOMEBREW_NO_AUTO_UPDATE=1 brew upgrade
+  # 不加 --formula：formula 和 cask 一起升（iTerm2、字体等 cask 只在跑 up 时才更新）。
+  # HOMEBREW_NO_ASK：Homebrew 7 起 brew upgrade 默认 ask 模式（先列计划再问 [y/n]），
+  # 非交互下会卡住等输入，up 里必须显式关掉。
+  HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ASK=1 brew upgrade
 }
 
 # 升级 node@24 后，确保 $HOMEBREW_PREFIX/bin/node 仍指向 node@24。
@@ -183,3 +194,5 @@ up() {
   fi
   print -r -- "software update finished successfully"
 }
+
+up "$@"
