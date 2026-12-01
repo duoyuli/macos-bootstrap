@@ -27,6 +27,7 @@ export PNPM_HOME="$HOME/Library/pnpm"
 
 # PATH 按优先级从前到后排列。
 path=(
+  $HOME/.config/duoyu/bin                                   # 本机定制脚本（up 等），up 是独立可执行文件
   $HOME/.grok/bin                                           # grok
   $HOME/.local/bin                                          # uv 工具；node shim -> node@24
   $HOME/.go/bin                                             # Go：go install 安装的命令
@@ -38,8 +39,8 @@ path=(
 )
 fpath=($HOME/.grok/completions/zsh $fpath)
 
-## up：一键升级，具体策略见该文件
-[[ -r ${XDG_CONFIG_HOME:-$HOME/.config}/zsh/up.zsh ]] && source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/up.zsh"
+## up：一键升级，代码在 ~/.config/duoyu/bin/up（独立脚本，不在 .zshrc 里定义，也不 source 其他文件）
+## 定时任务：crontab 只留一条心跳调 ~/.config/duoyu/cron/run.zsh，调度逻辑在 cron/tasks/
 ## y：退出 Yazi 后切换到最后浏览的目录（保留官方写法）；安装：brew install yazi ffmpeg-full sevenzip jq poppler fd ripgrep fzf zoxide resvg imagemagick-full font-symbols-only-nerd-font
 y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
@@ -64,7 +65,7 @@ alias tat='tmux attach -t'
 alias tls='tmux ls'
 alias tkt='tmux kill-session -t'
 ## Agents
-alias att='cd ~/.agents-tmp'
+alias att='cd /Users/duoyu/Data/tmp'
 ## 官方订阅，Login 登录
 alias cc='claude --dangerously-skip-permissions'
 ## 非订阅，模型替换为三方模型

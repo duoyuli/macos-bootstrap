@@ -64,7 +64,7 @@
 | `.zshrc` | `~/.zshrc` | Zsh 主配置：PATH 去重与排序、各运行时环境变量、SDKMAN 惰性加载、`y` 函数、历史记录、别名、Starship / Sheldon 初始化、补全缓存。 |
 | `.npmrc` | `~/.npmrc` | npm 全局前缀 `prefix=/opt/homebrew`，以及安装脚本执行策略。 |
 | `.tmux.conf` | `~/.tmux.conf` | 鼠标、系统剪贴板、状态栏配色、分屏快捷键和 dev 三分屏布局。 |
-| `.config/zsh/up.zsh` | `~/.config/zsh/up.zsh` | 定义 `up` 一键升级函数，由 `.zshrc` 加载。 |
+| `.config/duoyu/` | `~/.config/duoyu/` | 本机定制脚本：`bin/up` 一键升级（在 PATH 上，直接敲 `up`）、`cron/run.zsh` 定时任务唯一入口、`cron/tasks/*.zsh` 每个任务自己声明触发时机。 |
 | `.config/sheldon/plugins.toml` | `~/.config/sheldon/plugins.toml` | Zsh 插件：`zsh-completions`、`zsh-autosuggestions`、`zsh-syntax-highlighting`。 |
 | `.config/starship.toml` | `~/.config/starship.toml` | Starship 提示符样式。 |
 | `update.sh` | — | 把本机最新配置同步回本仓库，见[维护](#维护同步本机配置回仓库)。 |
@@ -230,7 +230,7 @@ dev 布局为上方两个 pane（左窄右宽）加下方一个 pane。左上 pa
 ./update.sh
 ```
 
-脚本逐个对比 [仓库内容](#仓库内容) 中的 6 个配置文件：有变化则覆盖仓库中的文件，无变化则跳过，本机不存在的文件会给出警告并跳过。
+脚本逐个对比 [仓库内容](#仓库内容) 中的 6 项配置：文件按内容覆盖，目录（`.config/duoyu/`）按镜像处理——本机删掉的文件不会残留在备份里；有变化则覆盖仓库中的内容，无变化则跳过，本机不存在的路径会给出警告并跳过。
 
 ---
 

@@ -9,11 +9,12 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # 同步清单：系统路径 -> 备份目录相对路径
-declare -a SYNC_FILES=(
+# 文件按内容覆盖；目录按镜像处理（先删后拷，本机删掉的文件不会留在备份里）
+declare -a SYNC_ITEMS=(
   "$HOME/.zshrc:.zshrc"
   "$HOME/.npmrc:.npmrc"
   "$HOME/.tmux.conf:.tmux.conf"
-  "$HOME/.config/zsh/up.zsh:.config/zsh/up.zsh"
+  "$HOME/.config/duoyu:.config/duoyu"
   "$HOME/.config/sheldon/plugins.toml:.config/sheldon/plugins.toml"
   "$HOME/.config/starship.toml:.config/starship.toml"
 )
@@ -27,24 +28,36 @@ info "开始从本机同步最新配置到当前目录..."
 # 记录实际发生变化的相对路径，用于后面的 git 提交
 declare -a CHANGED=()
 
-for item in "${SYNC_FILES[@]}"; do
+for item in "${SYNC_ITEMS[@]}"; do
   src="${item%%:*}"
   dst_rel="${item#*:}"
   dst="$SCRIPT_DIR/$dst_rel"
 
-  if [[ ! -f "$src" ]]; then
-    warn "本机文件不存在，跳过: $src"
-    continue
-  fi
-
-  mkdir -p "$(dirname "$dst")"
-
-  if [[ -f "$dst" ]] && cmp -s "$src" "$dst"; then
-    printf "  \033[90m- %-32s (无变化)\033[0m\n" "$dst_rel"
+  if [[ -d "$src" ]]; then
+    if [[ "$dst" != "$SCRIPT_DIR"/* ]]; then
+      warn "备份路径不在仓库内，跳过: $dst"
+      continue
+    fi
+    if [[ -d "$dst" ]] && diff -r -q "$src" "$dst" >/dev/null 2>&1; then
+      printf "  \033[90m- %-32s (无变化)\033[0m\n" "$dst_rel/"
+    else
+      rm -rf "$dst"
+      mkdir -p "$(dirname "$dst")"
+      cp -R -p "$src" "$dst"
+      CHANGED+=("$dst_rel")
+      printf "  \033[32m✔ %-32s (已同步更新)\033[0m\n" "$dst_rel/"
+    fi
+  elif [[ -f "$src" ]]; then
+    mkdir -p "$(dirname "$dst")"
+    if [[ -f "$dst" ]] && cmp -s "$src" "$dst"; then
+      printf "  \033[90m- %-32s (无变化)\033[0m\n" "$dst_rel"
+    else
+      cp -p "$src" "$dst"
+      CHANGED+=("$dst_rel")
+      printf "  \033[32m✔ %-32s (已同步更新)\033[0m\n" "$dst_rel"
+    fi
   else
-    cp -p "$src" "$dst"
-    CHANGED+=("$dst_rel")
-    printf "  \033[32m✔ %-32s (已同步更新)\033[0m\n" "$dst_rel"
+    warn "本机文件不存在，跳过: $src"
   fi
 done
 
