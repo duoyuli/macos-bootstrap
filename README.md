@@ -28,10 +28,10 @@
 在新 Mac 上把本仓库放到本地，在仓库目录中启动 Coding Agent，然后发送以下提示词：
 
 ```text
-阅读 https://raw.githubusercontent.com/duoyuli/mac-host-config/refs/heads/main/README.md，在这台 Mac 上安装「组件说明」中列出的全部软件，并部署「仓库内容」中的配置文件。
+阅读 https://raw.githubusercontent.com/duoyuli/macos-bootstrap/refs/heads/main/README.md，在这台 Mac 上安装「组件说明」中列出的全部软件，并部署「仓库内容」中的配置文件。
 
 要求：
-1. 在临时目录克隆当前仓库内容，https://github.com/duoyuli/mac-host-config.git
+1. 在临时目录克隆当前仓库内容，https://github.com/duoyuli/macos-bootstrap.git
 2. 严格遵守 README 中「安装约束」一节的顺序和注意事项。
 3. 已经安装的软件跳过，不要重装或降级。
 4. 覆盖 ~ 下已有的配置文件前，先备份为 <文件名>.bak。
