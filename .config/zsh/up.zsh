@@ -72,7 +72,8 @@ _up_brew() {
       return 1
     fi
   done
-  HOMEBREW_NO_AUTO_UPDATE=1 brew upgrade --formula
+  # 不加 --formula：formula 和 cask 一起升（iTerm2、字体等 cask 只在跑 up 时才会更新）。
+  HOMEBREW_NO_AUTO_UPDATE=1 brew upgrade
 }
 
 # 升级 node@24 后，确保 $HOMEBREW_PREFIX/bin/node 仍指向 node@24。
