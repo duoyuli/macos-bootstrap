@@ -102,9 +102,7 @@ if git -C "$SCRIPT_DIR" diff --cached --quiet; then
   exit 0
 fi
 
-git -C "$SCRIPT_DIR" commit -m "chore: 同步本机配置 $(date '+%Y-%m-%d %H:%M')
-
-Co-Authored-By: Claude Code <noreply@anthropic.com>" || { warn "提交失败，未推送"; exit 1; }
+git -C "$SCRIPT_DIR" commit -m "chore: 同步本机配置 $(date '+%Y-%m-%d %H:%M')" || { warn "提交失败，未推送"; exit 1; }
 
 if ! git -C "$SCRIPT_DIR" push origin HEAD; then
   warn "推送失败，请检查网络或先手动 git pull --rebase"
