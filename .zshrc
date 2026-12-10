@@ -87,3 +87,10 @@ case ":$PATH:" in
   *) export PATH="$HOME/.omlx/bin:$PATH" ;;
 esac
 # oMLX: CLI shim path end
+
+# >>> magpie agy >>>
+unalias agy 2>/dev/null || true
+agy() {
+  if [ -x '/Applications/magpie.app/Contents/MacOS/magpie' ]; then '/Applications/magpie.app/Contents/MacOS/magpie' agy run "$@"; else command agy "$@"; fi
+}
+# <<< magpie agy <<<
