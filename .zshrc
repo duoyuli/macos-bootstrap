@@ -65,13 +65,19 @@ alias tat='tmux attach -t'
 alias tls='tmux ls'
 alias tkt='tmux kill-session -t'
 ## Agents
-alias att='cd /Users/duoyu/Data/tmp'
+alias att='cd /Users/duoyu/.tmp'
 ## 官方订阅，Login 登录
 alias cc='claude --dangerously-skip-permissions'
 ## 非订阅，模型替换为三方模型
 alias ccds='CLAUDE_CONFIG_DIR="$HOME/.claude-third" claude --dangerously-skip-permissions'
 # Added by Antigravity CLI installer
 export PATH="/Users/duoyu/.local/bin:$PATH"
+# oMLX: CLI shim path begin
+case ":$PATH:" in
+  *":$HOME/.omlx/bin:"*) ;;
+  *) export PATH="$HOME/.omlx/bin:$PATH" ;;
+esac
+# oMLX: CLI shim path end
 
 # Starship：shell 补全提示符；安装：brew install starship
 (( $+commands[starship] )) && eval "$(command starship init zsh)"
@@ -81,9 +87,3 @@ export PATH="/Users/duoyu/.local/bin:$PATH"
 # Completion：zsh 命令补全；缓存超过 24 小时才完整检查，否则直接使用缓存。
 autoload -Uz compinit
 () { if (( $# )); then compinit; else compinit -C; fi } ${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24)
-# oMLX: CLI shim path begin
-case ":$PATH:" in
-  *":$HOME/.omlx/bin:"*) ;;
-  *) export PATH="$HOME/.omlx/bin:$PATH" ;;
-esac
-# oMLX: CLI shim path end
